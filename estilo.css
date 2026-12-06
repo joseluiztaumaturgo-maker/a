@@ -1,0 +1,144 @@
+html { font-size: 18px; }          /* o botão "A+ Letras maiores" troca para 22px */
+html.big { font-size: 22px; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #111;
+  background: #697db3;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+[hidden] { display: none !important; }
+:focus-visible { outline: 4px solid #000; outline-offset: 2px; }
+
+
+header {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  background: #d3dbeb;
+  border-bottom: 3px solid #0015ff;
+  display: flex;
+  justify-content: space-between;  /* espaçamento entre o botão e o logo */
+  align-items: center;
+}
+
+.brand {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #222;
+}
+
+main {
+  width: 100%;
+  max-width: 34rem;
+  box-sizing: border-box;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+h1 { font-size: 1.9rem; line-height: 1.15; margin: 0.5rem 0; }
+h2 { font-size: 1.5rem; margin: 0.5rem 0; }
+.lead { font-size: 1.1rem; color: #000000; margin: 0.25rem 0 1rem; }
+.caption { color: #000000; margin: 0.5rem 0 0; }
+
+.card {
+  background: #6bcde1;
+  border: 6px solid #2a263f;
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.ask p { margin: 0.25rem 0; color: #444; font-weight: bold; }
+
+/* ---------- Botões ---------- */
+button {
+  font-weight: bold;
+  min-height: 3rem;
+  min-width: 3rem;
+  padding: 0.5rem 1.2rem;
+  color: #111;
+  background: #e1e14d;
+  border: 2px solid #333;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { background: #b2d03a; }
+button.main { width: 100%; font-size: 1.1rem; color: #fff; background: #333; }
+button.main:hover { background: #111; }
+button.small { min-height: 2.75rem; padding: 0.25rem 0.8rem; font-size: 0.9rem; }
+button:disabled { color: #595959; background: #d9d9d9; border-color: #8c8c8c; cursor: not-allowed; }
+
+#btnBig { display: flex; align-items: center; }
+
+.row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.row > * { flex: 1; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+
+/* ---------- Frações ---------- */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  font-weight: bold;
+  line-height: 1.1;
+}
+.frac .bar, .ans .bar { display: block; width: 100%; background: #111; border-radius: 2px; }
+.frac .bar { min-width: 2.2rem; height: 0.22rem; margin: 0.2rem 0; }
+.big-frac { font-size: 3.6rem; }
+.mid-frac { font-size: 2.4rem; }
+.demo { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.arrow { font-size: 1.8rem; color: #444; }
+
+/* ---------- Progresso ---------- */
+.prog { height: 0.8rem; margin: 0.6rem 0; background: #d9d9d9; border: 1px solid #666; border-radius: 1rem; overflow: hidden; }
+.prog span { display: block; width: 0; height: 100%; background: #555; transition: width 0.3s; }
+
+.chip { /* marcador de acerto ou erro no canto superior */
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  font-weight: bold;
+  background: #6bcde1;
+  border-radius: 6px;
+}
+.chip b { font-size: 1.4rem; }
+.chip.ok  { border: 2px solid #333; }    /* acerto: borda contínua */
+.chip.err { border: 2px dashed #333; }   /* erro: borda tracejada */
+.score { display: flex; gap: 0.6rem; margin: 1rem 0; }
+.score .chip { flex-direction: column; padding: 1rem; }
+.score .chip b { font-size: 2.6rem; }
+
+/*Campos de resposta*/
+.ans { display: inline-flex; flex-direction: column; align-items: center; margin: 0.4rem 0; }
+.ans input {
+  width: 5.5rem;
+  padding: 0.2rem;
+  font: inherit;
+  font-size: 2.2rem;
+  font-weight: bold;
+  text-align: center;
+  color: #111;
+  background: #fff;
+  border: 3px solid #666;
+  border-radius: 6px;
+}
+.ans input:focus { border-color: #000; background: #fffbe0; }
+.ans .bar { height: 0.25rem; margin: 0.35rem 0; }
+
+/* Mensagens de feedback */
+.fb { margin: 1rem 0; padding: 0.8rem 1rem; font-weight: bold; color: #111; background: #fff; border: 3px solid #333; border-radius: 6px; }
+.fb .t { display: block; font-size: 1.25rem; font-weight: 800; }
+.fb.ok   { border-style: solid;  background: #43cc2b; }  /* acerto */
+.fb.err  { border-style: dashed; background: #e85e5e; }     /* erro */
+.fb.warn { border-style: dotted; background: #d7d760; }  /* dica / aviso */

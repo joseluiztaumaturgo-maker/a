@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="estilo.css" /> <!-- link para o arquivo de estilo CSS, sem ele não há conexão entre o html e o css-->
+
+<title>RED: Simplificando Frações – Protótipo</title>
+<style>
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">RED · Frações</span>
+
+  <button class="small" id="btnBig" aria-pressed="false" type="button">A+ Letras maiores</button>
+</header>
+<main>
+<section id="s-start" aria-labelledby="h-start">
+  <h1 id="h-start">Simplificando Frações</h1>
+  <p class="lead">Deixe cada fração com os menores números possíveis.</p>
+  <div class="card" aria-label="Exemplo">
+    <div class="demo"><span class="frac mid-frac">
+      <span>4</span>
+      <span class="bar"></span>
+      <span>8</span>
+
+    </span><span class="arrow" aria-hidden="true">→</span><span class="frac mid-frac">
+
+      <span>1</span>
+      <span class="bar"></span>
+      <span>2</span>
+    </span></div>
+    <p class="caption">Dividimos o de cima e o de baixo por 4.</p>
+  </div>
+  <button class="main" id="btnStart" type="button">Começar</button>
+  <p class="caption">8 questões · funciona sem Internet</p>
+</section>
+
+<section id="s-play" hidden aria-label="Exercício">
+  <div class="top"><button class="small" id="btnHome" type="button">← Início</button><span>Questão <b id="qn">1</b> de 8</span></div>
+  <div class="prog" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="prog"><span id="pbar"></span></div>
+  <div class="row"><div class="chip ok"><span aria-hidden="true">✔</span> Acertos <b id="hits">0</b></div><div class="chip err"><span aria-hidden="true">✖</span> Erros <b id="miss">0</b></div></div>
+  <div class="card ask">
+    <p>Simplifique a fração:</p>
+    <span class="frac big-frac" id="target" aria-live="off"></span>
+    <p style="margin-top:1rem">Sua resposta:</p>
+    <div class="ans"><input id="num" inputmode="numeric" maxlength="3" aria-label="Numerador, o número de cima" placeholder="?"><span class="bar"></span><input id="den" inputmode="numeric" maxlength="3" aria-label="Denominador, o número de baixo" placeholder="?"></div>
+  </div>
+  <div id="fb" class="fb" role="status" aria-live="polite" hidden></div>
+  <div class="row"><button id="btnHint" type="button">Dica</button><button class="main" id="btnMain" type="button" disabled>Verificar</button></div>
+</section>
+
+<section id="s-end" hidden aria-labelledby="h-end">
+  <h2 id="h-end">Atividade concluída!</h2>
+  <p class="lead" id="endMsg"></p>
+  <div class="score"><div class="chip ok"><span>✔ Acertos</span><b id="eh">0</b></div><div class="chip err"><span>✖ Erros</span><b id="em">0</b></div></div>
+  <div class="row"><button id="btnHome2" type="button">Início</button><button class="main" id="btnAgain" type="button">Jogar de novo</button></div>
+</section>
+</main>
+<script>
+(function(){
+var Q=[[4,8],[6,8],[10,15],[12,18],[9,12],[15,20],[8,12],[14,21]];
+var $=function(id){return document.getElementById(id)};
+var st={i:0,hits:0,miss:0,tries:0,done:false};
+function gcd(a,b){return b?gcd(b,a%b):a}
+function frac(n,d){return '<span>'+n+'</span><span class="bar"></span><span>'+d+'</span>'}
+function show(id){['s-start','s-play','s-end'].forEach(function(s){$(s).hidden=(s!==id)})}
+function fb(kind,title,txt){var e=$('fb');e.className='fb '+kind;e.innerHTML='<span class="t">'+title+'</span>'+(txt||'');e.hidden=false}
+function clearFb(){$('fb').hidden=true;$('fb').innerHTML=''}
+function setMode(m){var b=$('btnMain');b.dataset.mode=m;b.textContent=m==='next'?(st.i===Q.length-1?'Ver resultado':'Próxima'):'Verificar';b.disabled=(m==='check')&&!ready()}
+function ready(){return $('num').value!==''&&$('den').value!==''}
+function render(){
+  var q=Q[st.i];
+  $('qn').textContent=st.i+1;
+  $('pbar').style.width=(st.i/Q.length*100)+'%';
+  $('prog').setAttribute('aria-valuenow',st.i);
+  $('hits').textContent=st.hits;$('miss').textContent=st.miss;
+  $('target').innerHTML=frac(q[0],q[1]);
+  $('num').value='';$('den').value='';$('num').disabled=false;$('den').disabled=false;
+  $('btnHint').disabled=false;
+  st.tries=0;st.done=false;clearFb();setMode('check');$('num').focus();
+}
+function finish(){
+  show('s-end');
+  $('eh').textContent=st.hits;$('em').textContent=st.miss;
+  $('endMsg').textContent=st.miss===0?'Perfeito! Você simplificou tudo sem errar.':(st.hits>=6?'Muito bem! Quer tentar sem errar nenhuma?':'Bom esforço! Jogue de novo para treinar mais.');
+  $('btnAgain').focus();
+}
+function start(){st={i:0,hits:0,miss:0,tries:0,done:false};show('s-play');render()}
+function check(){
+  var q=Q[st.i],n=parseInt($('num').value,10),d=parseInt($('den').value,10);
+  if(isNaN(n)||isNaN(d)||n<1||d<1){fb('warn','Atenção','Use números inteiros maiores que zero.');return}
+  var g=gcd(q[0],q[1]),ans=[q[0]/g,q[1]/g];
+  var equal=(n*q[1]===d*q[0]);
+  if(equal&&gcd(n,d)===1){
+    st.hits++;$('hits').textContent=st.hits;
+    fb('ok','✔ Muito bem!',q[0]+'/'+q[1]+' = '+ans[0]+'/'+ans[1]);
+    lock();
+  }else if(equal){
+    fb('warn','Quase!','O valor está certo, mas ainda dá para simplificar mais. Tente de novo.');
+    $('num').select();
+  }else{
+    st.miss++;st.tries++;$('miss').textContent=st.miss;
+    if(st.tries>=2){
+      fb('err','✖ A resposta era '+ans[0]+'/'+ans[1],'Dividimos '+q[0]+' e '+q[1]+' por '+g+'.');
+      lock();
+    }else{
+      fb('err','✖ Ainda não.','Tente de novo ou toque em Dica.');
+      $('num').select();
+    }
+  }
+}
+function lock(){st.done=true;$('num').disabled=true;$('den').disabled=true;$('btnHint').disabled=true;setMode('next');$('btnMain').focus()}
+function hint(){
+  var q=Q[st.i],g=gcd(q[0],q[1]),p=2;while(g%p!==0)p++;
+  fb('warn','Dica','Os dois números, '+q[0]+' e '+q[1]+', podem ser divididos por '+p+'.');
+}
+function next(){if(st.i>=Q.length-1){$('pbar').style.width='100%';finish()}else{st.i++;render()}}
+$('btnStart').onclick=start;$('btnAgain').onclick=start;
+$('btnHome').onclick=function(){show('s-start')};$('btnHome2').onclick=function(){show('s-start')};
+$('btnHint').onclick=hint;
+$('btnMain').onclick=function(){this.dataset.mode==='next'?next():check()};
+['num','den'].forEach(function(id){
+  $(id).addEventListener('input',function(){this.value=this.value.replace(/\D/g,'');setMode($('btnMain').dataset.mode||'check')});
+  $(id).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(!$('btnMain').disabled)$('btnMain').click()}});
+});
+$('btnBig').onclick=function(){var on=document.documentElement.classList.toggle('big');this.setAttribute('aria-pressed',on)};
+})();
+</script>
+</body>
+</html>
